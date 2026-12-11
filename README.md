@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HORUS landing page
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router, Cache Components) + Tailwind 4 landing page for HORUS, "Don't guess. Detect."
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `app/page.tsx`: page sections (hero, statement, features, problem, fight fire with fire, workflow, different, start, footer)
+- `app/components/Hero.tsx`: wordmark wipe-in, flare and X intro, and the "eye" that follows the pointer (drifts on its own on touch)
+- `app/components/ScanPanel.tsx`, `ForumPanel.tsx`: the two feature panels (real-time scan + report, community forum + vote). Both use sample data
+- `app/components/Workflow.tsx`: scroll-driven 8-step walkthrough
+- `public/brand/`: `ACCENT_LOGO.png` (wordmark + glow, hero), `HORUS.png` (X star), `horus-wordmark.svg` and `horus-mark.svg` (vector traces for footer, nav and slides)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Design tokens
 
-## Learn More
+Defined at the top of `app/globals.css`.
 
-To learn more about Next.js, take a look at the following resources:
+- Background gradient: `#0a0a0a` → `#536878` → `#e5e4e2`
+- Accent gradient: `#FF6339` → `#FF4411`
+- `--ember-ink` (`#b32d05`) is a deeper orange used for small text on light surfaces so it meets contrast
+- Body: Helvetica (falls back to Arial). Display: Centers George
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Fonts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Centers George is a licensed font and is not committed. Put the file at `public/fonts/CentersGeorge.otf` and it is picked up by the `@font-face` in `globals.css`. Until then the display text (the verdict in the forum panel) falls back to a system serif.
 
-## Deploy on Vercel
+## Replace the demo data
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The scan and forum panels read their sample data from constants at the top of `ScanPanel.tsx` and `ForumPanel.tsx`. The CTA buttons in `StartCtas.tsx` only show a note until real store and extension links exist.
