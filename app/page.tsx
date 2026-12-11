@@ -1,69 +1,218 @@
 import Image from "next/image";
+import { Cursor } from "./components/Cursor";
+import { ForumPanel } from "./components/ForumPanel";
+import { Hero } from "./components/Hero";
+import { ScanPanel } from "./components/ScanPanel";
+import { StartCtas } from "./components/StartCtas";
+import { Statement } from "./components/Statement";
+import { Workflow } from "./components/Workflow";
+import { Wordmark } from "./components/Wordmark";
+
+function Corner() {
+  return (
+    <div className="slide__corner" aria-hidden="true">
+      <Image src="/brand/horus-mark.svg" alt="" width={382} height={382} unoptimized />
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <>
+      <div className="grain" aria-hidden="true" />
+      <Cursor />
+
+      <nav className="nav" aria-label="Main">
+        <div className="nav__links">
+          <a className="nav__link" href="#workflow">
+            Docs
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          <a className="nav__link" href="https://github.com/Varutieru/Horus">
+            GitHub
           </a>
         </div>
+        <a className="nav__logo" href="#top" aria-label="Horus, back to top">
+          <Image src="/brand/horus-mark.svg" alt="" width={382} height={382} unoptimized priority />
+        </a>
+        <div className="nav__end">
+          <a className="nav__cta" href="#start">
+            Get started
+          </a>
+        </div>
+      </nav>
+
+      <main id="top">
+        <div className="sky">
+          <Hero />
+          <Statement />
+        </div>
+
+        <section className="features" id="features" aria-labelledby="features-title">
+          <h2 id="features-title" className="sr-only">
+            Our features
+          </h2>
+          <div className="features__grid">
+            <article className="feat">
+              <div className="feat__copy">
+                <p>
+                  <em>Real time</em> content scanning in any webpage that you approve and spontaneous
+                  report system
+                </p>
+                <span className="feat__no" aria-hidden="true">
+                  01
+                </span>
+              </div>
+              <ScanPanel />
+            </article>
+            <article className="feat">
+              <div className="feat__copy">
+                <p>
+                  <em>Community</em> forum to discuss about specific AI-generated content issue
+                  worldwide
+                </p>
+                <span className="feat__no" aria-hidden="true">
+                  02
+                </span>
+              </div>
+              <ForumPanel />
+            </article>
+          </div>
+          <p className="features__label">Our features</p>
+          <ul className="features__more">
+            <li>Personal and community dashboard</li>
+            <li>Cross-validation and vote</li>
+            <li>Global community discussion</li>
+          </ul>
+        </section>
+
+        <section className="slide" id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title" className="slide__title problem__title">
+            <span className="t-white">Gen-AI is</span>
+            <span className="t-ember">out of</span>
+            <span className="t-ember line2">control</span>
+          </h2>
+          <div className="problem__foot caps">
+            <p>
+              Creative work theft, misused deepfake, zero-accountability, misinformation, fraudulent
+              products, data leakage
+            </p>
+            <p className="problem__quote">
+              &ldquo;Generative AI is an <span className="ember-text">engineering disaster</span>
+              &rdquo;
+              <br />- The Atlantic
+            </p>
+          </div>
+          <Corner />
+        </section>
+
+        <section className="slide" id="fight" aria-labelledby="fight-title">
+          <div className="fight">
+            <h2 id="fight-title" className="fight__stack">
+              <span className="t-white">Fight</span>
+              <span className="t-ember">Fire</span>
+              <span className="t-white">With</span>
+              <span className="t-ember">Fire</span>
+            </h2>
+            <div className="fight__side">
+              <p className="caps">
+                Uncover <span className="ember-text">AI-generated</span> content with integrated
+                cutting-edge <span className="ember-text">detection</span> you can trust,
+              </p>
+              <Wordmark className="fight__wm" />
+              <ul className="fight__list caps">
+                <li>Convenient</li>
+                <li>Robust</li>
+                <li>Trustworthy</li>
+                <li>Helpful</li>
+                <li>Secure</li>
+              </ul>
+            </div>
+          </div>
+          <Corner />
+        </section>
+
+        <section className="slide slide--flow" id="workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title" className="slide__title">
+            <span>
+              <span className="t-white">Work</span>
+              <span className="t-ember">flow</span>
+            </span>
+          </h2>
+          <Workflow />
+          <Corner />
+        </section>
+
+        <section className="slide" id="different" aria-labelledby="different-title">
+          <h2 id="different-title" className="slide__title">
+            <span className="t-white">
+              What makes <span className="t-ember">us</span>
+            </span>
+            <span className="t-ember">different?</span>
+          </h2>
+          <div className="diff">
+            <div>
+              <h3>Unified multimodal verification</h3>
+              <p>
+                Unlike single-purpose detection tools, Horus integrates image, video and audio
+                analysis in one verification platform.
+              </p>
+            </div>
+            <div>
+              <h3>Cross-validation system</h3>
+              <p>
+                Horus compares the outputs of several specialized detection models for a fuller
+                assessment than any single prediction.
+              </p>
+            </div>
+            <div>
+              <h3>Community-based verification</h3>
+              <p>
+                Community reporting and discussion encourage collective awareness and responsible
+                digital engagement.
+              </p>
+            </div>
+          </div>
+          <Corner />
+        </section>
+
+        <section className="slide" id="start" aria-labelledby="start-title">
+          <h2 id="start-title" className="slide__title">
+            <span className="t-white">Start</span>
+            <span className="t-ember">detecting</span>
+          </h2>
+          <div className="start">
+            <div>
+              <h3>Desktop</h3>
+              <p>
+                Install and connect the Horus plugin to your browser, sign in, customize your plan
+                and session, then activate Horus while you browse any platform.
+              </p>
+            </div>
+            <div>
+              <h3>Mobile</h3>
+              <p>
+                Install Horus from your app store, sign up, customize your plan and choose which
+                apps and platforms connect to your Horus session.
+              </p>
+            </div>
+          </div>
+          <StartCtas />
+          <Corner />
+        </section>
       </main>
-    </div>
+
+      <footer className="foot">
+        <Wordmark className="foot__word" />
+        <div className="foot__row">
+          <span>Humaniora Digital</span>
+          <nav aria-label="Footer">
+            <a href="#workflow">Docs</a>
+            <a href="https://github.com/Varutieru/Horus">GitHub</a>
+            <a href="#start">Get started</a>
+          </nav>
+          <span>Don&rsquo;t guess. Detect.</span>
+        </div>
+      </footer>
+    </>
   );
 }
