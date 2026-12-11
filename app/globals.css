@@ -43,8 +43,13 @@
 
 html {
   background: var(--ink);
-  scroll-behavior: smooth;
 }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
 body {
   background: var(--ink);
   color: var(--white);
@@ -162,8 +167,6 @@ a {
 }
 
 .hero {
-  --mx: 0;
-  --my: 0;
   position: relative;
   height: 84vw;
   min-height: 40rem;
@@ -208,7 +211,6 @@ a {
   pointer-events: none;
   background: radial-gradient(circle, rgba(255, 99, 57, 0.26) 0%, rgba(255, 68, 17, 0.08) 26%, transparent 50%);
   mix-blend-mode: screen;
-  transform: translate(calc(var(--mx) * 3%), calc(var(--my) * 3%));
   animation: rise 1.4s 1.3s ease-out both;
 }
 .hero__star {
@@ -218,7 +220,6 @@ a {
   width: 52.55%;
   aspect-ratio: 1;
   pointer-events: none;
-  transform: translate(calc(var(--mx) * 1.6%), calc(var(--my) * 1.6%)) rotate(calc(var(--mx) * 4deg));
 }
 .hero__star-inner {
   width: 100%;
@@ -695,7 +696,6 @@ a {
 
 /* ───────────────────────── Reduced motion ───────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *,
   *::before,
   *::after { animation: none !important; transition: none !important; }

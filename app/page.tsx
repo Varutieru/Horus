@@ -3,6 +3,7 @@ import { Cursor } from "./components/Cursor";
 import { ForumPanel } from "./components/ForumPanel";
 import { Hero } from "./components/Hero";
 import { ScanPanel } from "./components/ScanPanel";
+import { SmoothScroll } from "./components/SmoothScroll";
 import { StartCtas } from "./components/StartCtas";
 import { Statement } from "./components/Statement";
 import { Workflow } from "./components/Workflow";
@@ -21,6 +22,7 @@ export default function Home() {
     <>
       <div className="grain" aria-hidden="true" />
       <Cursor />
+      <SmoothScroll />
 
       <nav className="nav" aria-label="Main">
         <div className="nav__links">
