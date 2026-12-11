@@ -87,52 +87,6 @@ export default function Home() {
           </ul>
         </section>
 
-        <section className="slide" id="problem" aria-labelledby="problem-title">
-          <h2 id="problem-title" className="slide__title problem__title">
-            <span className="t-white">Gen-AI is</span>
-            <span className="t-ember">out of</span>
-            <span className="t-ember line2">control</span>
-          </h2>
-          <div className="problem__foot caps">
-            <p>
-              Creative work theft, misused deepfake, zero-accountability, misinformation, fraudulent
-              products, data leakage
-            </p>
-            <p className="problem__quote">
-              &ldquo;Generative AI is an <span className="ember-text">engineering disaster</span>
-              &rdquo;
-              <br />- The Atlantic
-            </p>
-          </div>
-          <Corner />
-        </section>
-
-        <section className="slide" id="fight" aria-labelledby="fight-title">
-          <div className="fight">
-            <h2 id="fight-title" className="fight__stack">
-              <span className="t-white">Fight</span>
-              <span className="t-ember">Fire</span>
-              <span className="t-white">With</span>
-              <span className="t-ember">Fire</span>
-            </h2>
-            <div className="fight__side">
-              <p className="caps">
-                Uncover <span className="ember-text">AI-generated</span> content with integrated
-                cutting-edge <span className="ember-text">detection</span> you can trust,
-              </p>
-              <Wordmark className="fight__wm" />
-              <ul className="fight__list caps">
-                <li>Convenient</li>
-                <li>Robust</li>
-                <li>Trustworthy</li>
-                <li>Helpful</li>
-                <li>Secure</li>
-              </ul>
-            </div>
-          </div>
-          <Corner />
-        </section>
-
         <section className="slide slide--flow" id="workflow" aria-labelledby="workflow-title">
           <h2 id="workflow-title" className="slide__title">
             <span>
@@ -141,39 +95,6 @@ export default function Home() {
             </span>
           </h2>
           <Workflow />
-          <Corner />
-        </section>
-
-        <section className="slide" id="different" aria-labelledby="different-title">
-          <h2 id="different-title" className="slide__title">
-            <span className="t-white">
-              What makes <span className="t-ember">us</span>
-            </span>
-            <span className="t-ember">different?</span>
-          </h2>
-          <div className="diff">
-            <div>
-              <h3>Unified multimodal verification</h3>
-              <p>
-                Unlike single-purpose detection tools, Horus integrates image, video and audio
-                analysis in one verification platform.
-              </p>
-            </div>
-            <div>
-              <h3>Cross-validation system</h3>
-              <p>
-                Horus compares the outputs of several specialized detection models for a fuller
-                assessment than any single prediction.
-              </p>
-            </div>
-            <div>
-              <h3>Community-based verification</h3>
-              <p>
-                Community reporting and discussion encourage collective awareness and responsible
-                digital engagement.
-              </p>
-            </div>
-          </div>
           <Corner />
         </section>
 
