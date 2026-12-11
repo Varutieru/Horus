@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-/** Hero: the wordmark wipes in, then the flare and the X ignite. The X then breathes slowly in place. */
+/** Hero: the supplied logo asset (wordmark plus flare) wipes in. Nothing is layered on top of it. */
 export function Hero() {
   return (
     <header className="hero">
@@ -22,20 +22,6 @@ export function Hero() {
             quality={80}
             priority
           />
-        </div>
-        <div className="hero__glow" />
-        <div className="hero__star">
-          <div className="hero__star-inner">
-            <Image
-              src="/brand/HORUS.png"
-              alt=""
-              width={1908}
-              height={1908}
-              sizes="55vw"
-              quality={85}
-              priority
-            />
-          </div>
         </div>
       </div>
 
